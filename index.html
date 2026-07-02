@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Kadam — Solution Engineer · Cloud Solution Architect</title>
+<meta name="description" content="Aditya Kadam is a Solution Engineer at Yotta with 7+ years designing cloud, DR and datacenter solutions for banking, government and enterprise clients across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D1B2A;
+  --ink-soft:#33475C;
+  --paper:#F2F6FA;
+  --card:#FFFFFF;
+  --blueprint:#1E56D6;
+  --blueprint-deep:#123A9C;
+  --live:#12A96F;
+  --amber:#E8930C;
+  --line:#C9D6E4;
+  --line-soft:#DEE7F0;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --display:'Sora',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:48px 48px;
+  line-height:1.6;
+  font-size:16.5px;
+}
+::selection{background:var(--blueprint);color:#fff}
+a{color:var(--blueprint-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blueprint);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- top nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(242,246,250,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand .dot{color:var(--live)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+.nav-links a:hover{color:var(--blueprint)}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+header{padding:72px 0 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.eyebrow{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
+  color:var(--blueprint-deep);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--blueprint)}
+h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.04;letter-spacing:-.02em;
+}
+h1 .role{display:block;color:var(--blueprint);font-weight:700;font-size:clamp(1.35rem,3vw,2rem);margin-top:12px;letter-spacing:-.01em}
+.lede{margin-top:22px;max-width:52ch;color:var(--ink-soft);font-size:1.06rem}
+.hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:.85rem;text-decoration:none;
+  padding:13px 22px;border-radius:6px;letter-spacing:.03em;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary{background:var(--blueprint);color:#fff;box-shadow:0 2px 0 var(--blueprint-deep)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--blueprint-deep)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* topology diagram */
+.topology{position:relative}
+.topology svg{width:100%;height:auto;display:block}
+.node-label{font-family:var(--mono);font-size:11px;fill:var(--ink-soft)}
+.node-title{font-family:var(--display);font-weight:700;font-size:13px;fill:var(--ink)}
+.flow-line{stroke:var(--blueprint);stroke-width:1.6;fill:none;stroke-dasharray:6 6}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.flow-line{animation:flow 2.6s linear infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.live-dot{animation:pulse 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .flow-line,.live-dot{animation:none}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1 !important;transform:none !important}
+}
+
+/* status console strip */
+.console{
+  margin:64px 0 0;border:1px solid var(--line);border-radius:10px;
+  background:var(--ink);color:#BFD3EA;
+  font-family:var(--mono);font-size:.8rem;
+  display:flex;flex-wrap:wrap;overflow:hidden;
+}
+.console .cell{padding:16px 22px;border-right:1px solid #22374E;flex:1 1 auto;min-width:190px}
+.console .cell:last-child{border-right:none}
+.console .k{display:block;font-size:.66rem;letter-spacing:.12em;color:#6C86A3;text-transform:uppercase;margin-bottom:4px}
+.console .v{color:#fff}
+.console .v.live{color:#3DDC97}
+.console .v.live::before{content:"● ";animation:pulse 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.console .v.live::before{animation:none}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;flex-wrap:wrap}
+.sec-id{font-family:var(--mono);font-size:.75rem;color:var(--blueprint);letter-spacing:.1em}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.015em}
+.sec-note{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);margin-left:auto}
+@media(max-width:640px){.sec-note{margin-left:0}}
+
+/* experience — rack timeline */
+.rack{position:relative;border-left:2px solid var(--line);margin-left:9px}
+.job{position:relative;padding:0 0 46px 40px}
+.job:last-child{padding-bottom:8px}
+.job::before{
+  content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--blueprint);
+}
+.job.current::before{border-color:var(--live);background:var(--live);box-shadow:0 0 0 5px rgba(18,169,111,.18)}
+.job-meta{font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);letter-spacing:.04em;display:flex;gap:14px;flex-wrap:wrap}
+.badge-live{
+  color:var(--live);font-weight:500;
+}
+.job h3{font-family:var(--display);font-size:1.25rem;font-weight:700;margin:8px 0 2px}
+.job .org{color:var(--blueprint-deep);font-weight:600;font-size:.98rem}
+.job p{margin-top:12px;color:var(--ink-soft);max-width:66ch}
+.job ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft)}
+.job li{margin-bottom:7px}
+.job li::marker{color:var(--blueprint)}
+
+/* service catalog (skills) */
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.svc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 24px;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.svc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(13,27,42,.09);border-color:var(--blueprint)}
+.svc .code{font-family:var(--mono);font-size:.68rem;color:var(--blueprint);letter-spacing:.12em;text-transform:uppercase}
+.svc h3{font-family:var(--display);font-size:1.05rem;font-weight:700;margin:10px 0 8px}
+.svc p{font-size:.92rem;color:var(--ink-soft)}
+
+/* platform tags */
+.stack{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{
+  font-family:var(--mono);font-size:.78rem;padding:8px 14px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);
+}
+.tag:hover{border-color:var(--blueprint);color:var(--blueprint-deep)}
+
+/* projects — deployment case files */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.cases{grid-template-columns:1fr}}
+.case{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;
+  border-top:4px solid var(--blueprint);
+}
+.case.wide{grid-column:1/-1;border-top-color:var(--live)}
+.case .ref{font-family:var(--mono);font-size:.68rem;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase}
+.case h3{font-family:var(--display);font-size:1.2rem;font-weight:700;margin:10px 0 14px}
+.kv{margin-bottom:12px}
+.kv .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blueprint-deep);display:block;margin-bottom:3px}
+.kv p{font-size:.93rem;color:var(--ink-soft)}
+.case .big{font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--ink);line-height:1}
+.case .big span{color:var(--live)}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cert{
+  display:flex;align-items:center;gap:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:8px;padding:16px 18px;
+}
+.cert .chip{
+  flex:none;width:38px;height:38px;border-radius:8px;background:var(--paper);
+  border:1.5px solid var(--blueprint);color:var(--blueprint-deep);
+  font-family:var(--mono);font-size:.62rem;display:grid;place-items:center;font-weight:500;
+}
+.cert .name{font-size:.9rem;font-weight:600}
+.cert .by{font-family:var(--mono);font-size:.7rem;color:var(--ink-soft)}
+
+/* awards */
+.awards{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.award{
+  font-size:.9rem;background:var(--card);border:1px dashed var(--amber);
+  border-radius:8px;padding:14px 18px;color:var(--ink-soft);
+}
+.award b{color:var(--ink)}
+
+/* contact */
+.contact-card{
+  background:var(--ink);color:#CFE0F2;border-radius:14px;padding:56px 48px;margin-top:8px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+}
+@media(max-width:760px){.contact-card{grid-template-columns:1fr;padding:40px 28px}}
+.contact-card h2{color:#fff}
+.contact-card p{color:#9FB6CD;margin-top:14px;max-width:46ch}
+.contact-list{list-style:none;font-family:var(--mono);font-size:.88rem;display:grid;gap:16px}
+.contact-list a{color:#fff;text-decoration:none;border-bottom:1px dashed #3D5A78;padding-bottom:2px}
+.contact-list a:hover{border-color:#fff}
+.contact-list .lbl{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#6C86A3;margin-bottom:4px}
+
+footer{padding:44px 0 56px;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">aditya.kadam<span class="dot"> ● online</span></a>
+    <ul class="nav-links">
+      <li><a href="#experience">EXPERIENCE</a></li>
+      <li><a href="#services">EXPERTISE</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#certs">CERTIFICATIONS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Mumbai, India · Cloud &amp; Datacenter</span>
+      <h1>Aditya Kadam
+        <span class="role">Solution Engineer &amp; Cloud Solution Architect</span>
+      </h1>
+      <p class="lede">I design the cloud, disaster-recovery and datacenter solutions behind banking, government and enterprise workloads — translating RFPs and business needs into architectures that win bids and run without downtime.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#projects">View deployments</a>
+      </div>
+    </div>
+
+    <!-- Signature: solution topology diagram -->
+    <div class="topology" aria-label="Diagram showing Aditya connecting client requirements to cloud platforms">
+      <svg viewBox="0 0 420 360" role="img">
+        <!-- connectors -->
+        <path class="flow-line" d="M80 60 C 150 60, 150 165, 205 165"/>
+        <path class="flow-line" d="M80 165 L 205 165"/>
+        <path class="flow-line" d="M80 270 C 150 270, 150 165, 205 165"/>
+        <path class="flow-line" d="M255 165 C 310 165, 310 60, 345 60"/>
+        <path class="flow-line" d="M255 165 L 345 165"/>
+        <path class="flow-line" d="M255 165 C 310 165, 310 270, 345 270"/>
+
+        <!-- left: requirements -->
+        <g>
+          <rect x="8" y="38" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="20" y="56">RFP / TENDER</text>
+          <text class="node-title" x="20" y="72">Banking</text>
+
+          <rect x="8" y="143" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="20" y="161">RFP / TENDER</text>
+          <text class="node-title" x="20" y="177">Government</text>
+
+          <rect x="8" y="248" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="20" y="266">ENQUIRY</text>
+          <text class="node-title" x="20" y="282">Enterprise</text>
+        </g>
+
+        <!-- center: Aditya -->
+        <g>
+          <rect x="185" y="128" width="90" height="74" rx="12" fill="#1E56D6"/>
+          <circle class="live-dot" cx="200" cy="143" r="4" fill="#3DDC97"/>
+          <text x="210" y="147" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#BFD3EA">LIVE</text>
+          <text x="200" y="170" font-family="'Sora',sans-serif" font-weight="700" font-size="13" fill="#fff">SOLUTION</text>
+          <text x="200" y="186" font-family="'Sora',sans-serif" font-weight="700" font-size="13" fill="#fff">DESIGN</text>
+        </g>
+
+        <!-- right: platforms -->
+        <g>
+          <rect x="292" y="38" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="304" y="56">DEPLOY</text>
+          <text class="node-title" x="304" y="72">Public Cloud</text>
+
+          <rect x="292" y="143" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="304" y="161">DEPLOY</text>
+          <text class="node-title" x="304" y="177">Private Cloud</text>
+
+          <rect x="292" y="248" width="120" height="44" rx="8" fill="#fff" stroke="#C9D6E4"/>
+          <text class="node-label" x="304" y="266">DEPLOY</text>
+          <text class="node-title" x="304" y="282">DRaaS / Colo</text>
+        </g>
+
+        <!-- caption -->
+        <text x="210" y="340" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#33475C">FIG. 01 — REQUIREMENT → ARCHITECTURE → DEPLOYMENT</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- status console -->
+  <div class="console" role="status">
+    <div class="cell"><span class="k">Current node</span><span class="v live">Yotta · Solution Engineer</span></div>
+    <div class="cell"><span class="k">Uptime in industry</span><span class="v">7+ years</span></div>
+    <div class="cell"><span class="k">Projects delivered</span><span class="v">200+ cloud / colo</span></div>
+    <div class="cell"><span class="k">Region</span><span class="v">Mumbai, IN</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head reveal">
+      <span class="sec-id">SEC / 01</span>
+      <h2>Experience</h2>
+      <span class="sec-note">2019 — PRESENT · 4 NODES</span>
+    </div>
+
+    <div class="rack">
+      <article class="job current reveal">
+        <div class="job-meta"><span class="badge-live">● LIVE</span><span>03/2026 — PRESENT</span><span>MUMBAI</span></div>
+        <h3>Solution Engineer</h3>
+        <div class="org">Yotta Data Services</div>
+        <p>Engineering end-to-end cloud and datacenter solutions at one of India's largest hyperscale datacenter providers — carrying forward seven years of presales architecture into Yotta's cloud, colocation and managed services portfolio.</p>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-meta"><span>02/2022 — 03/2026</span><span>MUMBAI</span></div>
+        <h3>Cloud Solution Architect</h3>
+        <div class="org">WWI &amp; Iron Mountain Datacenter Ltd.</div>
+        <ul>
+          <li>Designed IaaS, PaaS and SaaS solutions across public and private cloud on Nutanix, VMware and Hyper-V.</li>
+          <li>Owned the bid lifecycle for banking, government and enterprise deals — RFP/tender analysis, SOW definition, query creation, and PQ/TQ evaluation.</li>
+          <li>Prepared commercial and technical proposals, and translated business needs into precise hardware and virtual infrastructure requirements.</li>
+          <li>Delivered product demos and provided presales technical enablement to customers and internal sales teams.</li>
+        </ul>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-meta"><span>06/2021 — 02/2022</span><span>MUMBAI</span></div>
+        <h3>Technical Consultant</h3>
+        <div class="org">Nxtgen Datacenter Pvt. Ltd.</div>
+        <ul>
+          <li>Consulted with clients to design customized managed cloud solutions aligned to business and functional needs.</li>
+          <li>Architected zero-downtime infrastructure scale-up paths on cloud platforms.</li>
+        </ul>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-meta"><span>07/2019 — 05/2021</span><span>MUMBAI</span></div>
+        <h3>Cloud Solution Architect</h3>
+        <div class="org">ESDS Software Solution Ltd.</div>
+        <ul>
+          <li>Designed Disaster Recovery as a Service (DRaaS) on public and private cloud models.</li>
+          <li>Worked on MeitY-empanelled (Ministry of Electronics &amp; IT) government cloud requirements.</li>
+          <li>Conducted system design, feasibility and cost studies to recommend cost-effective cloud solutions.</li>
+          <li>Won the ESDS Best Innovative Thinking award.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <span class="sec-id">SEC / 02</span>
+      <h2>Solution catalog</h2>
+      <span class="sec-note">WHAT I ARCHITECT</span>
+    </div>
+
+    <div class="catalog">
+      <div class="svc reveal">
+        <span class="code">SVC-01</span>
+        <h3>Cloud Solution Design</h3>
+        <p>IaaS, PaaS and SaaS architectures on public and private cloud — sized, costed and built to the SLA.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="code">SVC-02</span>
+        <h3>Disaster Recovery (DRaaS)</h3>
+        <p>DR strategies on public/private cloud models with Zerto and Commvault — designed around real RPO/RTO needs.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="code">SVC-03</span>
+        <h3>Bid &amp; Tender Engineering</h3>
+        <p>RFP analysis, SOW definition, query creation, PQ/TQ evaluation, and commercial + technical proposal preparation.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="code">SVC-04</span>
+        <h3>Virtualization Platforms</h3>
+        <p>Private and hybrid cloud builds on Nutanix, VMware and Hyper-V, translated from business requirements to BOM.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="code">SVC-05</span>
+        <h3>Cloud Migration</h3>
+        <p>Provider-to-provider migrations of applications, websites and databases on Windows and Linux, without downtime.</p>
+      </div>
+      <div class="svc reveal">
+        <span class="code">SVC-06</span>
+        <h3>Presales Enablement</h3>
+        <p>Product demos, feasibility and cost studies, and technical education for customers and internal sales teams.</p>
+      </div>
+    </div>
+
+    <div class="stack reveal">
+      <span class="tag">Nutanix</span><span class="tag">VMware</span><span class="tag">Hyper-V</span>
+      <span class="tag">Microsoft Azure</span><span class="tag">Zerto</span><span class="tag">Commvault</span>
+      <span class="tag">Veeam</span><span class="tag">VMware NSX</span><span class="tag">cPanel</span>
+      <span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">Nutanix Sizer</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <span class="sec-id">SEC / 03</span>
+      <h2>Deployment case files</h2>
+      <span class="sec-note">SELECTED WORK</span>
+    </div>
+
+    <div class="cases">
+      <article class="case reveal">
+        <span class="ref">CASE / GOV-BFSI</span>
+        <h3>CAFRAL — Cloud Hosting &amp; Migration</h3>
+        <div class="kv">
+          <span class="k">Requirement</span>
+          <p>Host CAFRAL's applications and website on cloud, including migration from the incumbent provider's setup.</p>
+        </div>
+        <div class="kv">
+          <span class="k">Solution</span>
+          <p>Architected the cloud landing zone per RFP on Windows and Linux; once the target infrastructure was live, executed the cutover from the existing cloud provider.</p>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <span class="ref">CASE / SMART-CITY</span>
+        <h3>Nashik Municipal Corporation</h3>
+        <div class="kv">
+          <span class="k">Requirement</span>
+          <p>Host NMC's citizen-facing applications, website and databases on cloud, with migration from the existing environment.</p>
+        </div>
+        <div class="kv">
+          <span class="k">Solution</span>
+          <p>Built the RFP-compliant infrastructure across Windows and Linux machines, then completed the provider-to-provider migration onto the proposed setup.</p>
+        </div>
+      </article>
+
+      <article class="case wide reveal">
+        <span class="ref">CASE / PORTFOLIO</span>
+        <h3>Public &amp; private cloud portfolio</h3>
+        <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:center">
+          <div class="big">200<span>+</span></div>
+          <p style="color:var(--ink-soft);max-width:52ch;font-size:.95rem">Cloud and colocation projects designed and delivered across banking, government tenders and enterprise — from single-workload hosting to full DR architectures.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="sec-head reveal">
+      <span class="sec-id">SEC / 04</span>
+      <h2>Certifications</h2>
+      <span class="sec-note">VERIFIED CREDENTIALS</span>
+    </div>
+
+    <div class="certs">
+      <div class="cert reveal"><span class="chip">AZ</span><div><div class="name">Azure AZ-303</div><div class="by">Microsoft</div></div></div>
+      <div class="cert reveal"><span class="chip">CV</span><div><div class="name">Commvault Backup CSAA</div><div class="by">Commvault</div></div></div>
+      <div class="cert reveal"><span class="chip">VM</span><div><div class="name">Server Virtualization</div><div class="by">VMware</div></div></div>
+      <div class="cert reveal"><span class="chip">VM</span><div><div class="name">VSTP — DAS</div><div class="by">VMware</div></div></div>
+      <div class="cert reveal"><span class="chip">VM</span><div><div class="name">NSX — Security</div><div class="by">VMware</div></div></div>
+      <div class="cert reveal"><span class="chip">ZR</span><div><div class="name">Zerto Technical Associate</div><div class="by">Zerto</div></div></div>
+      <div class="cert reveal"><span class="chip">CP</span><div><div class="name">cPanel Professional (CPP)</div><div class="by">cPanel</div></div></div>
+      <div class="cert reveal"><span class="chip">NX</span><div><div class="name">Nutanix Sizer</div><div class="by">Nutanix</div></div></div>
+    </div>
+
+    <div class="awards reveal">
+      <div class="award">🏆 <b>ESDS Best Innovative Thinking</b> award</div>
+      <div class="award">⭐ <b>Best Employee</b> of the quarter</div>
+      <div class="award">🧠 Quiz competition <b>winner</b></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card reveal">
+      <div>
+        <span class="eyebrow" style="color:#3DDC97">Open to conversations</span>
+        <h2>Let's architect your next deployment.</h2>
+        <p>Whether it's an RFP that needs a winning response, a DR strategy, or a migration with zero downtime — I'd be glad to talk.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span class="lbl">Email</span><a href="mailto:adityakadam600@gmail.com">adityakadam600@gmail.com</a></li>
+        <li><span class="lbl">Phone</span><a href="tel:+917743907967">+91 77439 07967</a></li>
+        <li><span class="lbl">LinkedIn</span><a href="https://linkedin.com/in/aditya-kadam-7743907967/" target="_blank" rel="noopener">linkedin.com/in/aditya-kadam</a></li>
+        <li><span class="lbl">Location</span><span style="color:#fff">Mumbai, India</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 ADITYA KADAM — SOLUTION ENGINEER</span>
+  <span>BUILT LIKE INFRASTRUCTURE: RELIABLE, DOCUMENTED, ONLINE.</span>
+</footer>
+
+<script>
+// scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
